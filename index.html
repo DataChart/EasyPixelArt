@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Easy Pixel Art</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4' shape-rendering='crispEdges'%3E%3Cpath fill='%23e8452c' d='M0 0h2v2H0z'/%3E%3Cpath fill='%23f7c948' d='M2 0h2v2H2z'/%3E%3Cpath fill='%232f7de1' d='M0 2h2v2H0z'/%3E%3Cpath fill='%23222' d='M2 2h2v2H2z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Easy Pixel Art</h1>
+  <span id="projectName" class="project-name"></span>
+  <nav>
+    <button id="newButton" type="button">New</button>
+    <button id="loadButton" type="button" popovertarget="loadMenu">Load</button>
+    <button id="saveButton" type="button" popovertarget="saveMenu">Save</button>
+  </nav>
+</header>
+
+<div id="loadMenu" class="menu" popover>
+  <h2>Recent projects</h2>
+  <ul id="recentProjects"></ul>
+  <button id="browseButton" class="wide" type="button">Browse computer</button>
+  <input id="fileInput" type="file" accept="image/*" hidden>
+</div>
+
+<form id="saveMenu" class="menu" popover>
+  <label for="nameInput">Project name</label>
+  <input id="nameInput" type="text" maxlength="60" autocomplete="off">
+  <button class="wide primary" type="submit">Save project</button>
+  <p>Saves a PNG with one pixel per square. Load it here to keep drawing.</p>
+  <button id="exportButton" class="wide" type="button">Save large picture</button>
+  <p>Same drawing, scaled up for sharing or printing.</p>
+</form>
+
+<main>
+  <section class="workspace" aria-label="Drawing">
+    <div class="toolbar">
+      <form id="sizeForm" class="size">
+        <label>Height <input id="heightInput" type="number" min="1" max="128" required></label>
+        <span aria-hidden="true">×</span>
+        <label>Width <input id="widthInput" type="number" min="1" max="128" required></label>
+        <button type="submit" hidden>Resize</button>
+      </form>
+      <div id="tools" class="group" role="group" aria-label="Tools">
+        <button type="button" data-tool="draw" title="Draw (B)">Draw</button>
+        <button type="button" data-tool="erase" title="Erase (E)">Erase</button>
+        <button type="button" data-tool="fill" title="Fill (F)">Fill</button>
+        <button type="button" data-tool="pick" title="Pick a color from the drawing (I)">Pick</button>
+      </div>
+      <div class="group">
+        <button id="undoButton" type="button" title="Undo (Ctrl+Z)">Undo</button>
+        <button id="redoButton" type="button" title="Redo (Ctrl+Shift+Z)">Redo</button>
+      </div>
+    </div>
+    <div id="stage" class="stage"><canvas id="canvas" role="img"></canvas></div>
+  </section>
+
+  <aside aria-label="Color">
+    <div id="square" class="square"><i id="squareThumb"></i></div>
+    <div class="current">
+      <span id="currentSwatch"></span>
+      <label for="hexInput">Current color</label>
+      <input id="hexInput" type="text" maxlength="7" spellcheck="false" autocomplete="off">
+    </div>
+    <div id="sliders" class="sliders"></div>
+    <h2>Saved colors</h2>
+    <div id="savedColors" class="swatches"></div>
+    <p class="hint">Click an empty box to save the current color. Click a saved one to use it. Right-click or hold to clear it.</p>
+    <h2>Recent colors</h2>
+    <div id="recentColors" class="swatches"></div>
+  </aside>
+</main>
+<p id="notice" role="status"></p>
+<script src="app.js"></script>
+</body>
+</html>
